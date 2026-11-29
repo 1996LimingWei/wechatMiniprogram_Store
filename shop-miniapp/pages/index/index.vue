@@ -15,7 +15,6 @@
 			<!-- 搜索栏 -->
 			<view class="search-bar">
 				<navigator url="/pages/search/search" class="search-box">
-					<image class="search-icon" src="/static/images/icon-search.png" mode="aspectFit"></image>
 					<text class="search-placeholder">搜索商品、品牌</text>
 				</navigator>
 			</view>
@@ -473,13 +472,6 @@ $text-hint: #9A9A9A;
 	padding: 0 28rpx;
 	border: 1rpx solid rgba(101, 126, 107, 0.16);
 	backdrop-filter: blur(6rpx);
-}
-
-.search-icon {
-	width: 32rpx;
-	height: 32rpx;
-	margin-right: 12rpx;
-	opacity: 0.82;
 }
 
 .search-placeholder {

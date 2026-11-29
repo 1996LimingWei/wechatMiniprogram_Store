@@ -3,7 +3,6 @@
 		<!-- 搜索栏 -->
 		<view class="search-bar">
 			<navigator url="/pages/search/search" class="search-box">
-				<image class="search-icon" src="/static/images/icon-search.png" mode="aspectFit"></image>
 				<text class="search-text">搜索商品, 共{{goodsCount}}款好物</text>
 			</navigator>
 		</view>
@@ -207,13 +206,6 @@ page {
 	padding: 0 24rpx;
 	text-decoration: none;
 	border: 1rpx solid rgba(111, 142, 117, 0.10);
-}
-
-.search-icon {
-	width: 28rpx;
-	height: 28rpx;
-	margin-right: 10rpx;
-	opacity: 0.78;
 }
 
 .search-text {
