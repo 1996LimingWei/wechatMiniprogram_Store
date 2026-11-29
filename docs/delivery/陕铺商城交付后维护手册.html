@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>陕铺商城交付后维护手册</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:#f5f6f4;color:#242a26;font:16px/1.85 "PingFang SC","Microsoft YaHei",sans-serif}
+a{color:#306849;text-underline-offset:3px}
+a:hover{color:#174d2b}
+.layout{max-width:1400px;margin:auto;display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;padding:32px 28px}
+aside{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;padding-right:8px}
+.brand{font-size:26px;font-weight:700;color:#12281a;letter-spacing:.08em;margin:0}
+.aside-label{margin:2px 0 18px;font-size:13px;color:#5d6b60}
+nav ol{list-style:none;padding:0;margin:0}
+nav ol ol{padding-left:12px}
+nav li{border-bottom:1px solid #e6eae5}
+nav a{display:block;padding:6px 4px;font-size:13.5px;line-height:1.6;text-decoration:none}
+nav .sub a{font-size:13px;color:#4b5c50}
+.tools{display:flex;gap:8px;margin-top:16px}
+button{border:1px solid #b6c5b9;border-radius:5px;padding:7px 12px;background:#fff;color:#2b563b;font:inherit;font-size:13px;cursor:pointer}
+main{min-width:0;background:#fff;padding:40px 52px 64px;border:1px solid #e0e6df;border-radius:8px}
+h1,h2,h3,h4{color:#12281a;line-height:1.5}
+h1{font-size:30px;margin:0 0 14px;padding-bottom:12px;border-bottom:2px solid #dbe6da}
+h2{font-size:22px;margin:46px 0 16px;padding-top:18px;border-top:1px solid #e6ece4}
+h3{font-size:17px;margin:26px 0 10px}
+h4{font-size:15px;margin:20px 0 8px}
+p{margin:12px 0}
+li{margin:6px 0}
+strong{color:#172c1d}
+code{font:14px/1.6 Consolas,monospace;background:#edf3ed;padding:2px 5px;border-radius:3px;overflow-wrap:anywhere}
+pre{background:#f6f8f5;border:1px solid #e2e8df;border-radius:6px;padding:14px 16px;overflow:auto}
+pre code{background:none;padding:0;font-size:13px;white-space:pre}
+blockquote{margin:16px 0;padding:10px 16px;background:#f3f7f2;border-left:3px solid #8db79a;color:#3e4b41}
+blockquote p{margin:6px 0}
+hr{border:0;border-top:1px solid #e2e8df;margin:32px 0}
+table{border-collapse:collapse;width:100%;margin:18px 0 24px;font-size:14px;line-height:1.7}
+th,td{border:1px solid #d5ded3;padding:9px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:#edf3ec;color:#192e20;font-weight:700}
+tbody tr:nth-child(even){background:#fafcf9}
+footer{margin-top:40px;border-top:1px solid #dce5d9;padding-top:14px;color:#607164;font-size:13px}
+@media(max-width:1000px){
+  .layout{display:block;padding:16px}
+  aside{position:static;max-height:none;margin-bottom:18px}
+  nav ol ol{columns:2;column-gap:18px}
+  main{padding:26px 22px}
+}
+@media print{
+  @page{size:A4;margin:16mm 15mm}
+  body{background:#fff;font-size:10.5pt;line-height:1.7}
+  .layout{display:block;padding:0;max-width:none}
+  aside,footer,.tools{display:none}
+  main{padding:0;border:0;border-radius:0}
+  h1{font-size:20pt;break-before:page;break-after:avoid}
+  h1:first-of-type{break-before:auto}
+  h2{font-size:14pt;break-after:avoid;margin-top:22px;border-top:0;padding-top:0}
+  h3{font-size:11.5pt;break-after:avoid}
+  table{font-size:9pt}
+  tr{break-inside:avoid}
+  thead{display:table-header-group}
+  pre{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside aria-label="手册目录">
+<p class="brand">陕铺</p>
+<p class="aside-label">陕铺商城交付后维护手册</p>
+<nav><ol><li><a href="#chapter-01">陕铺商城 · 交付后维护手册</a><ol><li class="sub"><a href="#chapter-01-01">0. 长期维护只有两件事</a></li></ol></li>
+<li><a href="#chapter-02">第一章 网站安全证书（HTTPS）</a><ol><li class="sub"><a href="#chapter-02-01">1.1 这是什么</a></li><li class="sub"><a href="#chapter-02-02">1.2 先确认：你现在用的是哪种证书</a></li><li class="sub"><a href="#chapter-02-03">1.3 推荐做法：换成腾讯云免费证书（每年只需 10 分钟）</a></li><li class="sub"><a href="#chapter-02-04">1.4 如果继续用宝塔的 90 天证书</a></li><li class="sub"><a href="#chapter-02-05">1.5 出问题时的应急处理</a></li></ol></li>
+<li><a href="#chapter-03">第二章 数据与关键文件</a><ol><li class="sub"><a href="#chapter-03-01">2.1 每日备份文件在哪里（每周看一眼）</a></li><li class="sub"><a href="#chapter-03-02">2.2 三份关键文件（丢失后无法恢复）</a></li></ol></li>
+<li><a href="#chapter-04">第三章 微信支付证书（5 年）</a><ol><li class="sub"><a href="#chapter-04-01">3.1 这是什么</a></li><li class="sub"><a href="#chapter-04-02">3.2 什么时候到期、在哪里看</a></li><li class="sub"><a href="#chapter-04-03">3.3 到期前 3 个月：申请新证书</a></li><li class="sub"><a href="#chapter-04-04">3.4 更新替换步骤（约 20 分钟）</a></li><li class="sub"><a href="#chapter-04-05">3.5 更容易忽略的两件事</a></li></ol></li>
+<li><a href="#chapter-05">第四章 其他到期项（按期续费）</a></li>
+<li><a href="#chapter-06">第五章 账号与&quot;钥匙&quot;清单</a></li>
+<li><a href="#chapter-07">第六章 遇到问题找谁</a></li>
+<li><a href="#chapter-08">附录 A 一次性脚本（复制粘贴用）</a><ol><li class="sub"><a href="#chapter-08-01">A.1 证书自动同步</a></li></ol></li></ol></nav>
+<div class="tools"><button type="button" onclick="window.print()">打印 / 保存为 PDF</button></div>
+</aside>
+<main><article><h1 id="chapter-01">陕铺商城 · 交付后维护手册</h1>
+<blockquote>
+<p>读者：店铺负责人 / 店长
+适用系统：陕铺商城小程序 + 管理后台（https://bhtjl.top/）
+编写日期：2026-11-28</p>
+</blockquote>
+<hr />
+<h2 id="chapter-01-01">0. 长期维护只有两件事</h2>
+<p>这套系统上线后可以长期稳定运行。<strong>数据库每日自动备份已在交付时配置完成</strong>（文件位置见第二章 2.1），无需再操作。真正需要你留意的是下面两项证书，到期不会弹窗提醒，只会突然&quot;全线打不开&quot;。请把这张表打印出来，贴在办公室。</p>
+<table>
+<thead>
+<tr>
+<th>事项</th>
+<th>多久一次</th>
+<th>不做会怎样</th>
+<th>要做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>① 网站安全证书（HTTPS）</strong></td>
+<td><strong>当前证书 2027-02-10 到期</strong>；更换后每年一次</td>
+<td>小程序全部报错、后台打不开、微信支付回调失败</td>
+<td>2027 年 1 月中旬前换新证书，见第一章</td>
+</tr>
+<tr>
+<td><strong>② 微信支付证书</strong></td>
+<td>5 年（2031 年 11 月到期）</td>
+<td>无法收款、无法退款</td>
+<td>到期前 3 个月重新申请并替换，见第三章</td>
+</tr>
+</tbody>
+</table>
+<p>另外有两类事项需要单独处理：</p>
+<ul>
+<li><strong>三份关键文件</strong>（配置与证书）：请离线保存一份，见第二章；</li>
+<li><strong>腾讯云服务器、域名 bhtjl.top、微信小程序年审</strong>：按时续费，见第四章。</li>
+</ul>
+<blockquote>
+<p>本手册里的所有操作，都可以交给<strong>任何一位懂电脑的技术人员</strong>完成。把对应章节发给他即可。</p>
+</blockquote>
+<hr />
+<h1 id="chapter-02">第一章 网站安全证书（HTTPS）</h1>
+<h2 id="chapter-02-01">1.1 这是什么</h2>
+<p>浏览器地址栏里 <code>https://</code> 前面的那把&quot;小锁&quot;，就是安全证书。它有两个作用：</p>
+<ol>
+<li>让微信小程序愿意访问你的网站（微信只允许 https）；</li>
+<li>加密顾客的订单、地址、手机号，防止被窃取。</li>
+</ol>
+<p><strong>证书有有效期，到期后不会提前弹窗，只会直接失效</strong>：</p>
+<ul>
+<li>顾客打开小程序 → 白屏或提示&quot;网络异常&quot;；</li>
+<li>你打开后台 → 浏览器提示&quot;您的连接不是私密连接&quot;；</li>
+<li>微信支付的回调进不来 → 订单显示&quot;已支付&quot;但后台没收到。</li>
+</ul>
+<p>所以必须<strong>提前换</strong>，不能等坏了再修。</p>
+<h2 id="chapter-02-02">1.2 先确认：你现在用的是哪种证书</h2>
+<blockquote>
+<p><strong>你当前的证书状况</strong>：签发方 TrustAsia（宝塔免费证书），有效期 <strong>2026-11-12 至 2027-02-10</strong>，交付当天剩余约 <strong>74 天</strong>。
+请最迟在 <strong>2027 年 1 月中旬</strong> 前完成更换（按 1.3 换成腾讯云 1 年证书最省事）；拖到到期日当天，小程序和后台会同时打不开。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>有效期</th>
+<th>来源</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>宝塔免费证书</td>
+<td>90 天</td>
+<td>宝塔面板自动申请</td>
+<td>需要每 90 天续期一次，且要确认续期成功</td>
+</tr>
+<tr>
+<td>腾讯云免费证书</td>
+<td>1 年</td>
+<td>腾讯云控制台申请</td>
+<td>每年换一次，最省心（<strong>推荐</strong>）</td>
+</tr>
+<tr>
+<td>付费证书</td>
+<td>1 年</td>
+<td>腾讯云/其他服务商购买</td>
+<td>同上，只是花钱买更长的信任</td>
+</tr>
+</tbody>
+</table>
+<p><strong>怎么查</strong>：登录宝塔面板 → 左侧「网站」→ 找到 <code>bhtjl.top</code> → 点「SSL」→ 页面会显示证书品牌和<strong>到期时间</strong>。把这个日期记到手机日历，提前 15 天提醒。</p>
+<h2 id="chapter-02-03">1.3 推荐做法：换成腾讯云免费证书（每年只需 10 分钟）</h2>
+<blockquote>
+<p>为什么推荐：腾讯云证书用「DNS 验证」，不需要占用网站的 80 端口，不受服务器配置影响，一年只操作一次，最不容易出错。</p>
+</blockquote>
+<h3>第 1 步：申请证书</h3>
+<ol>
+<li>浏览器打开 <code>console.cloud.tencent.com</code>，用你的腾讯云账号登录；</li>
+<li>顶部搜索框输入「SSL 证书」，进入「SSL 证书」控制台；</li>
+<li>点「申请免费证书」；</li>
+<li>域名填 <code>bhtjl.top</code>（如果小程序和后台都用这个域名，只填这一个即可）；</li>
+<li>验证方式选 <strong>DNS 验证</strong>（域名在腾讯云的话，系统会自动添加解析记录）；</li>
+<li>提交后等待签发，一般 <strong>10 分钟内</strong>完成，状态变成「已签发」。</li>
+</ol>
+<h3>第 2 步：下载并改名</h3>
+<ol>
+<li>在证书列表点「下载」；</li>
+<li>服务器类型选 <strong>Nginx</strong>，得到一个压缩包；</li>
+<li>解压后会有两个文件，类似 <code>bhtjl.top.crt</code> 和 <code>bhtjl.top.key</code>；</li>
+<li><strong>把 <code>.crt</code> 文件改名为 <code>fullchain.pem</code>，把 <code>.key</code> 文件改名为 <code>privkey.pem</code></strong>（名字必须完全一致，这是商城程序认的名字）。</li>
+</ol>
+<h3>第 3 步：上传替换</h3>
+<ol>
+<li>登录宝塔面板 → 左侧「文件」；</li>
+<li>进入目录：<code>/www/shop/deploy/secrets/tls/</code>；</li>
+<li>把刚改好名的两个文件上传到这里，选择「覆盖」；</li>
+<li>上传完成后，目录里应该只有 <code>fullchain.pem</code> 和 <code>privkey.pem</code> 两个文件。</li>
+</ol>
+<h3>第 4 步：让新证书生效</h3>
+<p>宝塔面板 → 左侧「终端」→ 粘贴下面这一行 → 回车：</p>
+<pre><code class="language-bash">cd /www/shop &amp;&amp; docker compose --env-file .env.prod -f docker-compose.prod.yml exec -T nginx nginx -s reload
+</code></pre>
+<p>看到 <code>signal process started</code> 或没有任何报错，就说明生效了。</p>
+<h3>第 5 步：确认成功</h3>
+<ol>
+<li>浏览器打开 <code>https://bhtjl.top/</code>，地址栏出现小锁、能正常登录后台；</li>
+<li>手机打开小程序，随便点一个商品能正常加载；</li>
+<li>点一下证书详情，确认「到期时间」是新的日期。</li>
+</ol>
+<blockquote>
+<p>如果第 4 步报错 <code>no such file or directory</code>，说明文件名不对（比如还是 <code>.crt</code> 后缀），回到第 2 步检查改名。</p>
+</blockquote>
+<h2 id="chapter-02-04">1.4 如果继续用宝塔的 90 天证书</h2>
+<p>宝塔证书本身可以自动续期，但<strong>你的网站 80 端口是由商城程序（Docker）接管的，宝塔的自动续期很可能失败</strong>。所以必须先做一次验证：</p>
+<ol>
+<li>宝塔「网站」→ <code>bhtjl.top</code> → 「SSL」→ 点 <strong>「手动续签」</strong>；</li>
+<li>如果提示续签成功 → 说明可以继续用宝塔证书，请按附录 A.1 配置一次「自动同步任务」，以后续期完自动生效；</li>
+<li>如果提示失败（常见：验证文件无法访问、80 端口被占用）→ <strong>不要再折腾，直接改用 1.3 的腾讯云证书</strong>。</li>
+</ol>
+<blockquote>
+<p>宝塔续期成功后，新证书文件在服务器上，但商城程序用的是另一个目录里的副本。不做同步，证书续了也等于没续——这就是&quot;90 天后静默失效&quot;的真正原因。</p>
+</blockquote>
+<h2 id="chapter-02-05">1.5 出问题时的应急处理</h2>
+<p><strong>现象：顾客说小程序打不开 / 后台提示不安全。</strong></p>
+<ol>
+<li>先用手机流量（不要用 Wi-Fi）打开 <code>https://bhtjl.top/</code>，看是否提示证书过期；</li>
+<li>如果是证书问题：按 1.3 重新申请并上传一份新证书，10 分钟可恢复；</li>
+<li>如果证书显示正常但小程序仍报错：不是证书问题，进入小程序「我的 → 联系客服」收集顾客手机型号和截图，交给技术人员排查。</li>
+</ol>
+<blockquote>
+<p>提醒：证书过期期间，<strong>微信支付回调会被微信拒绝</strong>，可能导致&quot;顾客付了钱、后台没显示&quot;。恢复证书后，到后台 <code>交易管理 → 支付异常</code> 点「同步」即可补单。</p>
+</blockquote>
+<hr />
+<h1 id="chapter-03">第二章 数据与关键文件</h1>
+<h2 id="chapter-03-01">2.1 每日备份文件在哪里（每周看一眼）</h2>
+<p>交付时已在宝塔中配置好每天 <strong>03:30</strong> 自动备份，不需要你再设置。备份文件的位置固定如下：</p>
+<ol>
+<li>登录宝塔面板 → 左侧「文件」；</li>
+<li>在地址栏输入 <code>/www/shop-backup</code> 并回车；</li>
+<li>目录里每天生成一个文件，文件名形如 <code>shop-2026-11-29.sql.gz</code>。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>看到的情况</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有今天或昨天的文件，大小几百 KB 到几十 MB</td>
+<td>正常，不用处理</td>
+</tr>
+<tr>
+<td>最新文件是几天前的日期</td>
+<td>备份可能中断，截图发给技术人员</td>
+</tr>
+<tr>
+<td>文件只有 0 KB 或几 KB</td>
+<td>备份失败，把「计划任务」里该任务的日志发给技术人员</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>备份保留最近 <strong>14 天</strong>，更早的会自动删除，不需要你清理。</p>
+</blockquote>
+<p><strong>每月做一次</strong>：选中最新的 <code>.sql.gz</code> 文件 → 点「下载」→ 存到电脑的固定文件夹，再复制一份到网盘或移动硬盘。服务器整机损坏时，和服务器放在一起的备份也会一起丢失，所以一定要有一份在服务器之外。</p>
+<h2 id="chapter-03-02">2.2 三份关键文件（丢失后无法恢复）</h2>
+<p>除了数据库，还有 3 份关键文件必须单独离线保存（交付时已打包提供）：</p>
+<table>
+<thead>
+<tr>
+<th>文件/目录</th>
+<th>里面是什么</th>
+<th>丢失后的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/www/shop/.env.prod</code></td>
+<td>数据库密码、微信支付商户号、密钥等全部配置</td>
+<td>系统无法启动，所有支付配置要重新申请</td>
+</tr>
+<tr>
+<td><code>/www/shop/deploy/secrets/wechat-pay/</code></td>
+<td>微信支付证书私钥</td>
+<td><strong>无法收款、无法退款</strong>，只能重新申请证书</td>
+</tr>
+<tr>
+<td><code>/www/shop/deploy/secrets/tls/</code></td>
+<td>网站 HTTPS 证书</td>
+<td>网站打不开，需要重新申请</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>建议单独准备一个 U 盘，只存这三份文件，锁在办公室抽屉里；每更换一次证书，重新保存一次。</p>
+</blockquote>
+<hr />
+<h1 id="chapter-04">第三章 微信支付证书（5 年）</h1>
+<h2 id="chapter-04-01">3.1 这是什么</h2>
+<p>微信支付要求商户证明&quot;这笔退款/查询确实是你发起的&quot;，靠的是一套<strong>商户 API 证书</strong>（一个私钥文件 + 一个证书序列号）。</p>
+<ul>
+<li>它在服务器上的位置：<code>/www/shop/deploy/secrets/wechat-pay/apiclient_key.pem</code></li>
+<li>序列号记录在：<code>/www/shop/.env.prod</code> 的 <code>WECHAT_PAY_MERCHANT_SERIAL_NO=</code> 这一行</li>
+<li><strong>有效期 5 年</strong>，到期后所有支付、退款、查单接口全部失败</li>
+</ul>
+<h2 id="chapter-04-02">3.2 什么时候到期、在哪里看</h2>
+<ol>
+<li>浏览器打开 <code>pay.weixin.qq.com</code>，登录微信支付商户平台；</li>
+<li>顶部「账户中心」→ 左侧「API 安全」；</li>
+<li>找到「商户 API 证书」区块，点「查看证书」；</li>
+<li>页面会显示证书序列号和<strong>到期时间</strong>。</li>
+</ol>
+<blockquote>
+<p>你的证书文件名类似 <code>1118201818_20261112_cert</code>。<strong>文件名里的 <code>20261112</code> 是申请日期，不是到期日期</strong>，有效期从申请日起算 5 年，所以大约在 <strong>2031 年 11 月</strong> 到期。</p>
+</blockquote>
+<p>微信支付会在到期前通过商户平台消息、短信提醒。也建议你自己在日历里设一个 <strong>2031 年 8 月</strong> 的提醒。</p>
+<h2 id="chapter-04-03">3.3 到期前 3 个月：申请新证书</h2>
+<ol>
+<li>商户平台 →「账户中心」→「API 安全」→「商户 API 证书」→ 点「申请新证书」；</li>
+<li>按向导下载「微信支付证书工具」（Windows / Mac 都有），在<strong>你自己的电脑</strong>上运行；</li>
+<li>工具会生成三个东西：
+<ul>
+<li><code>apiclient_key.pem</code>（私钥文件，最重要）</li>
+<li><code>apiclient_cert.pem</code>（证书文件）</li>
+<li>一串<strong>证书序列号</strong>（工具界面会显示，也可以稍后在商户平台查看）</li>
+</ul>
+</li>
+<li>把这三个信息保存好，<strong>先不要删除旧证书</strong>（微信允许同时存在多张，等新证书验证通过后再作废旧证书）。</li>
+</ol>
+<h2 id="chapter-04-04">3.4 更新替换步骤（约 20 分钟）</h2>
+<blockquote>
+<p>建议在<strong>没有顾客下单的时间段</strong>操作，例如晚上 22:00 后。</p>
+</blockquote>
+<h3>第 1 步：上传新私钥</h3>
+<ol>
+<li>宝塔「文件」→ 进入 <code>/www/shop/deploy/secrets/wechat-pay/</code>；</li>
+<li>上传新的 <code>apiclient_key.pem</code>，选择「覆盖」；</li>
+<li><strong>文件名必须仍然是 <code>apiclient_key.pem</code></strong>，不要改成别的名字。</li>
+</ol>
+<h3>第 2 步：更新证书序列号</h3>
+<ol>
+<li>在宝塔「文件」里找到 <code>/www/shop/.env.prod</code>，右键「编辑」；</li>
+<li>找到这一行：<pre><code>WECHAT_PAY_MERCHANT_SERIAL_NO=旧的序列号
+</code></pre>
+</li>
+<li>把等号后面的旧序列号<strong>整段替换</strong>为商户平台上显示的新序列号（只替换值，不要动 <code>WECHAT_PAY_MERCHANT_SERIAL_NO=</code>）；</li>
+<li>保存文件。</li>
+</ol>
+<h3>第 3 步：重启支付服务</h3>
+<p>宝塔「终端」→ 粘贴下面一行 → 回车：</p>
+<pre><code class="language-bash">cd /www/shop &amp;&amp; docker compose --env-file .env.prod -f docker-compose.prod.yml up -d backend
+</code></pre>
+<p>等待约 30 秒，容器状态变成「运行中」即可。</p>
+<h3>第 4 步：验证</h3>
+<ol>
+<li>手机打开小程序，下一笔 <strong>0.01 元</strong> 的测试订单（选一个便宜商品或临时改价）；</li>
+<li>能正常弹出微信支付、支付成功、后台订单显示「待发货」→ 收款正常；</li>
+<li>在小程序申请退款 → 后台 <code>交易管理 → 售后管理 → 待审核</code> 点同意 → 状态变「已退款」→ 退款也正常；</li>
+<li>两个都通过后，回到商户平台把<strong>旧证书作废</strong>（作废后不可恢复，确认新证书正常再操作）。</li>
+</ol>
+<blockquote>
+<p>如果第 1 步失败：把 <code>/www/shop/.env.prod</code> 里的序列号改回旧值，重新执行第 3 步即可恢复（前提是旧证书还没作废）。</p>
+</blockquote>
+<h2 id="chapter-04-05">3.5 更容易忽略的两件事</h2>
+<ol>
+<li><strong>微信支付 APIv3 密钥</strong>（<code>WECHAT_PAY_API_V3_KEY</code>）：这是你自己在商户平台设置的 32 位字符串，<strong>不会自动过期</strong>，但必须妥善保管。一旦丢失需要重新设置，同时修改 <code>.env.prod</code> 并重启后端。</li>
+<li><strong>微信支付公钥</strong>（<code>WECHAT_PAY_PUBLIC_KEY_ID</code> 与 <code>pub_key.pem</code>）：用于验证微信返回的数据，长期有效。如果商户平台提示公钥即将更换，按平台指引下载新公钥，替换 <code>deploy/secrets/wechat-pay/pub_key.pem</code> 并更新公钥 ID，步骤与 3.4 相同。</li>
+</ol>
+<hr />
+<h1 id="chapter-05">第四章 其他到期项（按期续费）</h1>
+<table>
+<thead>
+<tr>
+<th>事项</th>
+<th>到期时间</th>
+<th>不续的后果</th>
+<th>在哪续</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>腾讯云服务器</td>
+<td>按购买时长（1 年/3 年）</td>
+<td>整站停机，数据保留但无法访问</td>
+<td>腾讯云控制台 → 轻量应用服务器 → 续费</td>
+</tr>
+<tr>
+<td>域名 <code>bhtjl.top</code></td>
+<td>按购买时长</td>
+<td>域名解析失效，小程序和后台全部打不开</td>
+<td>腾讯云 → 域名注册 → 续费</td>
+</tr>
+<tr>
+<td>微信小程序年审</td>
+<td>每年一次（按认证日期）</td>
+<td>小程序被下架，顾客搜不到</td>
+<td>微信公众平台 → 设置 → 基本设置 → 年审</td>
+</tr>
+<tr>
+<td>微信支付商户号</td>
+<td>无固定年审，但需保持结算账户正常</td>
+<td>结算失败、提现失败</td>
+<td>商户平台 → 账户中心 → 结算账户</td>
+</tr>
+</tbody>
+</table>
+<p><strong>建议</strong>：把上面 4 个日期统一记在手机日历里，提前 30 天提醒。服务器和域名建议一次续 3 年，减少遗忘风险。</p>
+<hr />
+<h1 id="chapter-06">第五章 账号与&quot;钥匙&quot;清单</h1>
+<p>交接后，下面这些账号就是商城的全部&quot;钥匙&quot;。<strong>请逐一修改密码，并记录在只有负责人能拿到的地方</strong>（纸质本锁抽屉，或密码管理软件）。</p>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>用途</th>
+<th>网址</th>
+<th>交接后必须做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>腾讯云账号</td>
+<td>服务器、域名、SSL 证书</td>
+<td>console.cloud.tencent.com</td>
+<td>改密码、绑定自己的手机和邮箱</td>
+</tr>
+<tr>
+<td>宝塔面板</td>
+<td>服务器管理</td>
+<td><code>https://服务器IP:28888</code></td>
+<td>改密码、开启二次验证</td>
+</tr>
+<tr>
+<td>微信公众平台</td>
+<td>小程序管理、发布新版本</td>
+<td>mp.weixin.qq.com</td>
+<td>确认管理员是你本人</td>
+</tr>
+<tr>
+<td>微信支付商户平台</td>
+<td>收款、退款、提现、证书</td>
+<td>pay.weixin.qq.com</td>
+<td>确认超级管理员是你本人</td>
+</tr>
+<tr>
+<td>商城管理后台</td>
+<td>日常运营</td>
+<td>https://bhtjl.top/</td>
+<td>新建自己的账号，停用测试账号</td>
+</tr>
+<tr>
+<td>服务器远程登录</td>
+<td>应急维护</td>
+<td>宝塔终端即可</td>
+<td>不常用，交给技术人员</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ 微信公众平台和微信支付商户平台的<strong>超级管理员</strong>必须是店铺负责人本人，不能是外部人员。这两个账号决定了小程序的归属和钱款的去向。</p>
+</blockquote>
+<hr />
+<h1 id="chapter-07">第六章 遇到问题找谁</h1>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>找谁</th>
+<th>联系方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>小程序打不开、证书报错</td>
+<td>先查第一章；解决不了找技术人员</td>
+<td>—</td>
+</tr>
+<tr>
+<td>微信支付失败、退款失败</td>
+<td>微信支付商户客服</td>
+<td>95017（商户专线）</td>
+</tr>
+<tr>
+<td>服务器打不开、欠费</td>
+<td>腾讯云客服</td>
+<td>控制台右下角「工单」</td>
+</tr>
+<tr>
+<td>宝塔面板进不去</td>
+<td>宝塔官方论坛/客服</td>
+<td>bt.cn</td>
+</tr>
+<tr>
+<td>小程序审核不通过</td>
+<td>微信公众平台客服</td>
+<td>mp.weixin.qq.com 内「客服」</td>
+</tr>
+<tr>
+<td>其他系统问题</td>
+<td>委托的技术服务商</td>
+<td>把本手册对应章节发给他</td>
+</tr>
+</tbody>
+</table>
+<p><strong>报障时请提供</strong>：① 什么问题（截图）；② 什么时候开始的；③ 涉及哪个订单号/商品；④ 是否改过配置或证书。</p>
+<hr />
+<h1 id="chapter-08">附录 A 一次性脚本（复制粘贴用）</h1>
+<blockquote>
+<p>仅在继续使用宝塔 90 天证书时需要；按 1.3 改用腾讯云证书的，可以跳过本附录。</p>
+</blockquote>
+<h2 id="chapter-08-01">A.1 证书自动同步</h2>
+<p>作用：每天检查宝塔是否续期了新证书，如果有变化就自动复制到商城目录并重启网站服务。</p>
+<pre><code class="language-bash">#!/bin/bash
+SRC=/www/server/panel/vhost/cert/bhtjl.top
+DST=/www/shop/deploy/secrets/tls
+if [ -f &quot;$SRC/fullchain.pem&quot; ] &amp;&amp; ! cmp -s &quot;$SRC/fullchain.pem&quot; &quot;$DST/fullchain.pem&quot;; then
+  cp -f &quot;$SRC/fullchain.pem&quot; &quot;$DST/fullchain.pem&quot;
+  cp -f &quot;$SRC/privkey.pem&quot; &quot;$DST/privkey.pem&quot;
+  cd /www/shop || exit 1
+  docker compose --env-file .env.prod -f docker-compose.prod.yml exec -T nginx nginx -s reload
+fi
+</code></pre>
+<p>建议执行周期：每天 04:00。</p>
+<hr />
+<p><em>本手册只包含的维护动作，日常运营操作请查阅《陕铺商城管理后台用户手册》。</em></p>
+</article>
+<footer>本手册随版本迭代更新；如界面与手册不一致，以线上实际界面为准。</footer>
+</main>
+</div>
+</body>
+</html>
